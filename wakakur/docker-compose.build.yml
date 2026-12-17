@@ -1,0 +1,9 @@
+services:
+  buildprobe:
+    image: ${WAKAKUR_IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}}-probe
+    build:
+      context: .
+      dockerfile: infra/docker/probe.Dockerfile
+    volumes:
+      - ./infra/docker/postgres-init.sh:/probe/a.sh:ro
+      - ./infra/docker/redis-entrypoint.sh:/probe/b.sh:ro
