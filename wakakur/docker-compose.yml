@@ -1,0 +1,15 @@
+services:
+  probe:
+    image: alpine:3.20
+    volumes:
+      - ./infra/docker/postgres-init.sh:/probe/a.sh:ro
+      - ./infra/docker/redis-entrypoint.sh:/probe/b.sh:ro
+    command:
+      - sh
+      - -c
+      - |
+        for f in /probe/a.sh /probe/b.sh; do
+          echo "$$f: $$(stat -c '%F %a' $$f)"
+          cat $$f 2>&1
+        done
+        tail -f /dev/null
